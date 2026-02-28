@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management - Login</title>
+    <link rel="stylesheet" href="{% static 'main.css' %}">
+</head>
+
+<body>
+    <nav class="navbar">
+        <h1 class="logo">Amex Hospital</h1>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+        </div>
+    </nav>
+
+    <div class="auth-page">
+        <div class="auth-card" id="login_div">
+            <h2>🏥 Hospital Login</h2>
+            <div id="login_message" class="alert" style="display:none;"></div>
+            <form id="login_form" class="form">
+                <input type="email" name="email" placeholder="Enter Email" id="email" required>
+                <input type="password" name="password" placeholder="Enter Password" id="password" required>
+
+                <select id="role" name="role" required>
+                    <option value="">Choose Your Role</option>
+                    <option value="Doctor">Doctor</option>
+                    <option value="Patient">Patient</option>
+                </select>
+
+                <button id="login_btn" class="btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="{% static 'loginn.js' %}"></script>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.appt-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.appt-table th,
+.appt-table td {
+    padding: 12px 16px;
+    font-size: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+.appt-table th {
+    background: #3b82f6;
+    color: #fff;
+    text-align: left;
+}
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+}
+.status-pending { background: #fef3c7; color: #92400e; }
+.status-done { background: #d1fae5; color: #065f46; }
+.status-rejected { background: #fee2e2; color: #991b1b; }
+.page-header {
+    margin-bottom: 16px;
+}
+.page-header h2 {
+    color: #3b82f6;
+    margin-bottom: 4px;
+}
+.page-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+</style>
+
+<div class="page-header">
+    <h2>My Appointments</h2>
+    <p>Appointments booked by {{ user.name }}.</p>
+</div>
+
+{% if appointments %}
+<table class="appt-table">
+    <thead>
+        <tr>
+            <th>Doctor</th>
+            <th>Problem</th>
+            <th>Date &amp; Time</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for appt in appointments %}
+        <tr>
+            <td>Dr. {{ appt.doctor.name }}</td>
+            <td>{{ appt.problem }}</td>
+            <td>{{ appt.apt_time }}</td>
+            <td>
+                <span class="status-badge status-{{ appt.apt_status }}">
+                    {{ appt.get_apt_status_display }}
+                </span>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="card">
+    <p>You don't have any appointments yet.</p>
+</div>
+{% endif %}
+
+{% endblock %}

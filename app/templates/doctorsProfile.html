@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="profile-layout">
+    <section class="card profile-card">
+        <h2>Doctor Profile</h2>
+        <div class="profile-row">
+            <span class="label">Name</span>
+            <span class="value">Dr. {{ user.name }}</span>
+        </div>
+        <div class="profile-row">
+            <span class="label">Email</span>
+            <span class="value">{{ user.email }}</span>
+        </div>
+        <div class="profile-row">
+            <span class="label">Phone</span>
+            <span class="value">{{ user.phNum }}</span>
+        </div>
+        <div class="profile-row">
+            <span class="label">Role</span>
+            <span class="value">{{ user.role }}</span>
+        </div>
+        <div class="profile-row">
+            <span class="label">Specialization</span>
+            <span class="value">{{ user.specialization|default:"Not specified" }}</span>
+        </div>
+    </section>
+
+    <section class="card info-card">
+        <h3>About your panel</h3>
+        <p class="muted">
+            Use the navigation above to move between your home dashboard,
+            upcoming appointments, and this profile view.
+        </p>
+    </section>
+</div>
+{% endblock %}

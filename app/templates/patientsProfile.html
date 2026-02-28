@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="profile-layout">
+    <section class="card profile-card">
+        <h2>Patient Profile</h2>
+        <div class="profile-row">
+            <span class="label"><b>Name</b></span> -
+            <span class="value">{{ user.name }}</span>
+        </div>
+        <div class="profile-row">
+            <span class="label"><b>Email</b></span> -
+            <span class="value">{{ user.email }}</span>
+        </div>
+        <div class="profile-row">
+            <span class="label"><b>Phone</b></span> -
+            <span class="value">{{ user.phNum }}</span>
+        </div>
+        <div class="profile-row">
+            <span class="label"><b>Age</b></span> -
+            <span class="value">{{ user.age|default:"-" }}</span>
+        </div>
+        <div class="profile-row">
+            <span class="label"><b>Role</b></span> -
+            <span class="value">{{ user.role }}</span>
+        </div>
+    </section>
+
+    <section class="card info-card">
+        <h3>Manage your care</h3>
+        <p class="muted">
+            From your dashboard you can review upcoming visits, book new appointments,
+            and keep your contact details up to date.
+        </p>
+    </section>
+</div>
+{% endblock %}

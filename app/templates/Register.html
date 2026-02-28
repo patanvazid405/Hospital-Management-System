@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System - Register</title>
+    <link rel="stylesheet" href="{% static 'main.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h1 class="logo">Amex Hospital</h1>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+        </div>
+    </nav>
+
+    <div class="auth-page">
+        <div class="auth-card" id="reg_div">
+            <h2>Registration Form</h2>
+            <div id="reg_message" class="alert" style="display:none;"></div>
+            <form id="reg_form" class="form">
+            <select id="role" name="role" required>
+                <option value="">Register as (Patient or Doctor)</option>
+                <option value="Patient">Patient</option>
+                <option value="Doctor">Doctor</option>
+            </select>
+
+            <div id="specialization_wrap" style="display: none;">
+                <select id="specialization" name="specialization">
+                    <option value="">Select Specialization</option>
+                    <option value="Cardiology">Cardiology</option>
+                    <option value="Orthopedics">Orthopedics</option>
+                    <option value="Neurology">Neurology</option>
+                    <option value="Urology">Urology</option>
+                    <option value="General Surgeon">General Surgeon</option>
+                    <option value="Physician">Physician</option>
+                    <option value="Pulmonologist">Pulmonologist</option>~
+                    <option value="Dermatology">Dermatology</option>
+                    <option value="Pediatrics">Pediatrics</option>
+                    <option value="Ophthalmology">Ophthalmology</option>
+                    <option value="Psychiatry">Psychiatry</option>
+                    <option value="Emergency Medicine">Emergency Medicine</option>
+                    <option value="Radiology">Radiology</option>
+                    <option value="Anesthesiology">Anesthesiology</option>
+                </select>
+            </div>
+
+            <div id="age_wrap" style="display: none;">
+                <input type="number" name="age" placeholder="Age" id="age" min="0" max="150">
+            </div>
+
+            <input type="text" name="name" placeholder="Name" id="name" required>
+            <input type="email" name="email" placeholder="Email" id="email" required>
+            <input type="text" name="phNum" placeholder="Phone Number" id="phNum" required>
+            <input type="password" name="password" placeholder="Password" id="password" required>
+            <input type="password" name="c_password" placeholder="Confirm Password" id="c_password" required>
+
+            <button type="submit" id="btn" class="btn-primary">Register</button>
+        </form>
+
+        <a href="/login" class="link-muted">Already have an account? Login</a>
+    </div>
+    </div>
+
+    <script>
+        document.getElementById("role").addEventListener("change", function () {
+            const wrap = document.getElementById("specialization_wrap");
+            const spec = document.getElementById("specialization");
+            const ageWrap = document.getElementById("age_wrap");
+            const age = document.getElementById("age");
+            if (this.value === "Doctor") {
+                wrap.style.display = "block";
+                spec.required = true;
+                ageWrap.style.display = "none";
+                age.required = false;
+                age.value = "";
+            } else {
+                wrap.style.display = "none";
+                spec.required = false;
+                spec.value = "";
+                if (this.value === "Patient") {
+                    ageWrap.style.display = "block";
+                    age.required = true;
+                } else {
+                    ageWrap.style.display = "none";
+                    age.required = false;
+                    age.value = "";
+                }
+            }
+        });
+    </script>
+    <script src="{% static 'Register.js' %}"></script>
+
+</body>
+</html>

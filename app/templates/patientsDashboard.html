@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <section class="card hero-card">
+        <h2>Welcome, {{ user.name }}</h2>
+        <p class="muted">Patient panel</p>
+        <p class="muted">Email: {{ user.email }}</p>
+        <p class="muted">Phone: {{ user.phNum }}</p>
+        <p class="muted">Age: {{ user.age|default:"-" }}</p>
+    </section>
+
+    <section class="card stats-card">
+        <h3>Your health overview</h3>
+        <ul class="stats-list">
+            <li>
+                <span class="label">Upcoming Appointments</span>
+                <span class="value">{{ appointments|length|default:0 }}</span>
+            </li>
+        </ul>
+        
+    </section>
+
+    
+</div>
+{% endblock %}

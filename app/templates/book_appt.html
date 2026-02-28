@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.container { max-width: 1200px; }
+.page-title { text-align: center; margin-bottom: 28px; color: #1d4ed8; font-size: 22px; }
+.content-wrapper { display: flex; gap: 32px; flex-wrap: wrap; }
+.patient-details {
+    background: #fff;
+    padding: 20px;
+    width: 280px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    border-left: 4px solid #1d4ed8;
+    flex-shrink: 0;
+}
+.patient-details h3 { color: #1d4ed8; margin-bottom: 12px; font-size: 16px; }
+.patient-details p { margin-bottom: 8px; color: #64748b; font-size: 14px; }
+.doctors-section { flex: 1; min-width: 0; }
+.doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+.doctor-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    border: 1px solid #e2e8f0;
+}
+.doctor-card h4 { color: #1d4ed8; margin-bottom: 10px; font-size: 16px; }
+.doctor-card p { margin-bottom: 6px; color: #64748b; font-size: 14px; }
+.doctor-card input[type="text"],
+.doctor-card input[type="datetime-local"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+}
+.doctor-card input:focus {
+    outline: none;
+    border-color: #1d4ed8;
+}
+.book-btn {
+    margin-top: 12px;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 6px;
+    background: #1d4ed8;
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 14px;
+}
+.book-btn:hover { background: #1e40af; }
+.message { padding: 10px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; }
+.message.success { background: #d1fae5; color: #065f46; }
+.message.error { background: #fee2e2; color: #991b1b; }
+</style>
+
+<div class="container">
+
+    <h2 class="page-title">All Doctors – Book Your Appointment</h2>
+
+    {% if messages %}
+    {% for message in messages %}
+    <div class="message {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+
+    <div class="content-wrapper">
+        <!-- Patient Info -->
+        <div class="patient-details">
+            <h3>Patient Details</h3>
+            <p><strong>Name:</strong> {{ user.name }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+        </div>
+
+        <!-- Doctors List -->
+        <div class="doctors-section">
+            <div class="doctors-grid">
+                {% for doctor in doctors %}
+                <div class="doctor-card">
+                    <h4>Dr. {{ doctor.name }}{% if doctor.specialization %} - {{ doctor.specialization }}{% else %} - None{% endif %}</h4>
+                    <p>Email: {{ doctor.email }}</p>
+                    <p>Phone: {{ doctor.phNum }}</p>
+
+                    <form method="POST" action="/patientsDashboard/{{ user.id }}/appointments/book_appt/">
+                        {% csrf_token %}
+                        <input type="hidden" name="doctor_id" value="{{ doctor.id }}">
+                        <input type="text" name="problem" placeholder="Reason for visit" required>
+                        <input type="datetime-local" name="apt_time" required>
+                        <button type="submit" class="book-btn">Book Appointment</button>
+                    </form>
+                </div>
+                {% empty %}
+                <p style="grid-column: 1/-1; color: #666;">No doctors available at the moment.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

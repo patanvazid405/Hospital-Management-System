@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <section class="card hero-card">
+        <h2>Welcome back, Dr. {{ user.name }}</h2>
+        <p class="muted">Specialization: {{ user.specialization|default:"General Medicine" }}</p>
+        <p class="muted">Email: {{ user.email }}</p>
+        <p class="muted">Phone: {{ user.phNum }}</p>
+    </section>
+
+    <section class="card stats-card">
+        <h3>Today at a glance</h3>
+        <ul class="stats-list">
+            <li>
+                <span class="label">Upcoming Appointments</span>
+                <span class="value">{{ appointments|length|default:0 }}</span>
+            </li>
+            <li>
+                <span class="label">Pending Cases</span>
+                <span class="value">
+                    {% if appointments %}
+                        {{ appointments|dictsort:"apt_status"|length }}
+                    {% else %}
+                        0
+                    {% endif %}
+                </span>
+            </li>
+        </ul>
+    
+            
+            <!-- <a href="/doctorsDashboard/{{ user.id }}/appointments">Appointments</a> tab. -->
+
+    </section>
+
+    <!-- <section class="card info-card">
+        <h3>Quick actions</h3>
+        <div class="quick-actions">
+            <a class="btn-secondary" href="/doctorsDashboard/{{ user.id }}/appointments">View all appointments</a>
+            <a class="btn-secondary" href="/doctorsDashboard/{{ user.id }}/profile">View profile</a>
+        </div>
+    </section> -->
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital management System</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'main.css' %}">
+</head>
+<body>
+     <div class="navbar">
+      <h2 class="logo">{{ user.role }}s Panel</h2>
+
+      <div class="nav_links">
+        {% if user.role == 'Doctor' %}
+        <a href="/doctorsDashboard/{{ user.id }}/">Home</a>
+        <a href="/doctorsDashboard/{{ user.id }}/appointments">Appointments</a>
+        <a href="/doctorsDashboard/{{ user.id }}/profile">Profile</a>
+        {% else %}
+        <a href="/patientsDashboard/{{ user.id }}/">Home</a>
+        <a href="/patientsDashboard/{{ user.id }}/appointments">My Appointments</a>
+        <a href="/patientsDashboard/{{ user.id }}/appointments/book_appt/">Book Appointment</a>
+        <a href="/patientsDashboard/{{ user.id }}/profile">Profile</a>
+        {% endif %}
+        <a href="/logout/">Logout</a>
+      </div>
+    </div>
+
+    <div class="main-content">
+    {% block content %}
+    {% endblock %}
+    </div>
+</body>
+</html>
